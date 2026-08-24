@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What We Can Do</title>
+<meta name="description" content="Everything Valcat can run for an Achieve partner, in the order the work happens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#2D2B6D; --navy-tint:#E8E8F3;
+    --red:#F0493F; --red-tint:#FDF0EF;
+    --lavender:#A6B6F8; --lavender-tint:#ECEAF5;
+    --purple:#5B5299; --purple-tint:#F0EFF9;
+    --grey-blue:#465286; --warm:#F7F6F2; --white:#fff; --body:#333;
+    --line:rgba(45,43,109,.10);
+    --shadow:0 10px 30px -18px rgba(45,43,109,.34);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;color:var(--body);background:var(--warm);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{color:var(--navy);letter-spacing:-.02em;line-height:1.15;font-weight:700}
+  strong{color:var(--navy);font-weight:600}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+  /* hero */
+  .hero{background:var(--navy);color:#fff;padding:clamp(48px,7vw,80px) 0 clamp(40px,6vw,64px);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 400px at 85% 12%,rgba(166,182,248,.28),transparent 62%),
+               radial-gradient(500px 460px at 5% 95%,rgba(91,82,153,.42),transparent 64%)}
+  .hero .wrap{position:relative;z-index:2}
+  .kick{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lavender);margin-bottom:14px}
+  .hero h1{color:#fff;font-size:clamp(1.9rem,4.4vw,3rem);max-width:18ch;margin-bottom:16px}
+  .hero p{color:rgba(255,255,255,.85);font-size:clamp(.98rem,1.5vw,1.14rem);max-width:60ch}
+
+  /* controls */
+  .controls{position:sticky;top:0;z-index:40;background:rgba(247,246,242,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);padding:14px 0}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fbtn{font-family:inherit;font-size:.78rem;font-weight:600;color:var(--grey-blue);background:var(--white);
+    border:1px solid var(--line);border-radius:100px;padding:8px 15px;cursor:pointer;transition:.16s}
+  .fbtn:hover{border-color:var(--lavender);color:var(--navy)}
+  .fbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .srch{font-family:inherit;font-size:.82rem;padding:9px 15px;border-radius:100px;border:1px solid var(--line);
+    background:var(--white);color:var(--body);min-width:190px;flex:1;max-width:280px}
+  .srch:focus{outline:none;border-color:var(--lavender)}
+  .count{font-size:.76rem;color:var(--grey-blue);white-space:nowrap}
+
+  /* stage */
+  .stage{padding:clamp(34px,4.4vw,52px) 0 0}
+  .stage-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .stage-n{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+  .stage h2{font-size:clamp(1.3rem,2.4vw,1.75rem)}
+  .stage-sub{color:var(--grey-blue);font-size:.95rem;max-width:74ch;margin-bottom:22px}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .c{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 21px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.16s}
+  .c:hover{transform:translateY(-2px);border-color:var(--lavender)}
+  .c h3{font-size:1.01rem;margin-bottom:8px;line-height:1.3}
+  .c .what{font-size:.885rem;color:var(--grey-blue);margin-bottom:12px;flex:1}
+  .c .when{font-size:.8rem;color:var(--purple);background:var(--purple-tint);border-radius:9px;padding:9px 11px;line-height:1.5}
+  .c .when b{color:var(--purple);font-weight:700}
+  .c.flag{border-left:3px solid var(--red)}
+  .c.flag .when{background:var(--red-tint);color:var(--body)}
+  .c.flag .when b{color:var(--red)}
+  .c.star{border-left:3px solid var(--purple)}
+  .pill{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:3px 8px;border-radius:100px;margin-bottom:9px}
+  .pill.build{background:var(--red-tint);color:var(--red)}
+  .pill.free{background:var(--lavender-tint);color:var(--purple)}
+  .pill.easy{background:var(--navy-tint);color:var(--navy)}
+
+  /* blocks */
+  .note{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--lavender);
+    border-radius:14px;padding:18px 20px;margin-top:18px;font-size:.88rem;color:var(--grey-blue)}
+  .note b{color:var(--navy)}
+  .dark{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(24px,3.2vw,38px);margin:26px 0}
+  .dark h3{color:#fff;font-size:clamp(1.1rem,2vw,1.4rem);margin-bottom:12px}
+  .dark p{color:rgba(255,255,255,.85);font-size:.96rem}
+  .dark strong{color:var(--lavender)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+  .vs{background:var(--white);border-radius:16px;padding:20px 22px;border:1px solid var(--line)}
+  .vs.bad{border-left:3px solid var(--red)} .vs.good{border-left:3px solid var(--purple)}
+  .vs h4{font-size:.98rem;margin-bottom:8px} .vs p{font-size:.88rem;color:var(--grey-blue)}
+  .ask{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px}
+  .ask h4{font-size:.96rem;margin-bottom:6px}
+  .ask p{font-size:.88rem;color:var(--grey-blue)}
+  .ask .then{font-size:.83rem;color:var(--purple);margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+  .empty{display:none;text-align:center;color:var(--grey-blue);font-size:.92rem;padding:40px 0}
+  .empty.show{display:block}
+  footer{background:var(--navy);color:rgba(255,255,255,.7);padding:36px 0;margin-top:48px;font-size:.82rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media print{.controls{display:none}.c{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">Valcat for Achieve &middot; Partner capabilities</div>
+    <h1>Everything we can run for a partner.</h1>
+    <p>
+      Fifty-two things, in the order the work actually happens. Filter it, search it, and take
+      whatever fits the partner in front of you.
+    </p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="filters">
+      <button class="fbtn on" data-f="all">All 52</button>
+      <button class="fbtn" data-f="0">0 Free</button>
+      <button class="fbtn" data-f="1">1 Foundation</button>
+      <button class="fbtn" data-f="2">2 Who</button>
+      <button class="fbtn" data-f="3">3 When</button>
+      <button class="fbtn" data-f="4">4 What to say</button>
+      <button class="fbtn" data-f="5">5 Running it</button>
+      <button class="fbtn" data-f="6">6 They keep</button>
+      <button class="fbtn" data-f="7">7 Proof</button>
+      <input class="srch" type="search" placeholder="Search capabilities" aria-label="Search">
+      <span class="count"></span>
+    </div>
+  </div>
+</div>
+
+<section style="padding:clamp(30px,4vw,44px) 0 0">
+  <div class="wrap">
+    <div class="two">
+      <div class="vs bad">
+        <h4>What not to sell them</h4>
+        <p>&ldquo;We will do your outreach.&rdquo; A vendor with fifteen reps already has outreach. It invites the obvious answer: we have a team for that.</p>
+      </div>
+      <div class="vs good">
+        <h4>What to sell them</h4>
+        <p>&ldquo;We raise the ceiling your team is working under.&rdquo; Capacity, targeting, timing and an audience they keep. None of it replaces a rep.</p>
+      </div>
+    </div>
+
+    <div class="dark">
+      <h3>The four things an in-house team cannot do for itself</h3>
+      <p>
+        <strong>Volume</strong> beyond the mailbox ceiling they are capped by.
+        <strong>Reach</strong> into accounts that have never heard of them, which Achieve has.
+        <strong>Timing</strong>, knowing which account moved this week rather than which one fits.
+        <strong>An audience they own afterwards</strong>, because every campaign they run today ends when it ends.
+      </p>
+    </div>
+
+    <h2 style="font-size:clamp(1.2rem,2.2vw,1.5rem);margin:30px 0 6px">Three questions before you quote anything</h2>
+    <p style="color:var(--grey-blue);font-size:.94rem;margin-bottom:18px">Their sending capacity, not their headcount, is what caps them.</p>
+
+    <div class="ask">
+      <h4>How many reps do outbound, and how many mailboxes does each have?</h4>
+      <p>Capacity is mailboxes multiplied by a safe daily limit, never headcount. Fifteen reps on four mailboxes each at forty a day is about 2,400. Sixty mailboxes at twenty a day is about 1,200.</p>
+      <p class="then">If they are at their ceiling, sell infrastructure and volume. If they are far under it, sell targeting and timing, because more capacity will not help.</p>
+    </div>
+    <div class="ask">
+      <h4>Do you send from your primary domain or dedicated sending domains?</h4>
+      <p>The highest-risk answer on this list, and most teams do not know which one they are doing.</p>
+      <p class="then">If primary, lead with infrastructure. Their invoices and contracts go out on that domain.</p>
+    </div>
+    <div class="ask">
+      <h4>What happens to a lead that replies but is not ready?</h4>
+      <p>Tells you whether they have any nurture at all, or whether interest simply evaporates between quarters.</p>
+      <p class="then">Route to stage six. Everything they touch becomes an asset instead of a closed record.</p>
+    </div>
+  </div>
+</section>
+  <section class="stage" data-sec="0">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 0</span><h2>Free, before they buy</h2></div>
+      <p class="stage-sub">One thing we give away. It qualifies the partner in both directions and costs us an afternoon.</p>
+      <div class="cards">
+      <article class="c star" data-stage="0" data-txt="icp coverage report what share of their target market achieve already reaches, at account level and at person level, plus the named accounts we do not. every conversation. high coverage argues for events, low coverage argues for the build, split argues for both.">
+        <span class="pill free">Free to run</span>
+        <h3>ICP coverage report</h3>
+        <p class="what">What share of their target market Achieve already reaches, at account level and at person level, plus the named accounts we do not.</p>
+        <p class="when"><b>Every conversation.</b> High coverage argues for events, low coverage argues for the build, split argues for both.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="stage" data-sec="1">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 1</span><h2>Foundation</h2></div>
+      <p class="stage-sub">What caps their existing team. Most partners skip this, and it is usually why their outbound underperforms.</p>
+      <div class="cards">
+      <article class="c flag" data-stage="1" data-txt="sending infrastructure their own dedicated domains and mailboxes, bought and configured, kept separate from the corporate domain. urgent if they send from their primary domain. that risks the reputation of the address their contracts go out on.">
+        
+        <h3>Sending infrastructure</h3>
+        <p class="what">Their own dedicated domains and mailboxes, bought and configured, kept separate from the corporate domain.</p>
+        <p class="when"><b>Urgent if they send from their primary domain.</b> That risks the reputation of the address their contracts go out on.</p>
+      </article>
+      <article class="c " data-stage="1" data-txt="warm-up and ramp infrastructure that actually works, rather than raw domains handed over cold. always with the above. about two weeks per profile and not compressible.">
+        
+        <h3>Warm-up and ramp</h3>
+        <p class="what">Infrastructure that actually works, rather than raw domains handed over cold.</p>
+        <p class="when">Always with the above. About two weeks per profile and not compressible.</p>
+      </article>
+      <article class="c " data-stage="1" data-txt="deliverability management per-provider sending limits, sender to recipient routing, signature integrity and ongoing monitoring. when they send plenty and hear nothing. usually the cause.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Deliverability management</h3>
+        <p class="what">Per-provider sending limits, sender to recipient routing, signature integrity and ongoing monitoring.</p>
+        <p class="when"><b>When they send plenty and hear nothing.</b> Usually the cause.</p>
+      </article>
+      <article class="c " data-stage="1" data-txt="inbox placement testing proof of where their mail actually lands, per sender, against real inboxes on multiple providers. cheap and concrete. often the thing that convinces them the problem is real.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Inbox placement testing</h3>
+        <p class="what">Proof of where their mail actually lands, per sender, against real inboxes on multiple providers.</p>
+        <p class="when">Cheap and concrete. Often the thing that convinces them the problem is real.</p>
+      </article>
+      <article class="c " data-stage="1" data-txt="capacity expansion sending capacity beyond what their mailbox count allows, without more load on existing domains. only once you know they are at their ceiling. many teams are not.">
+        
+        <h3>Capacity expansion</h3>
+        <p class="what">Sending capacity beyond what their mailbox count allows, without more load on existing domains.</p>
+        <p class="when"><b>Only once you know they are at their ceiling.</b> Many teams are not.</p>
+      </article>
+      <article class="c flag" data-stage="1" data-txt="suppression architecture their customers, open deals and protected accounts blocked before any send. non-negotiable on every engagement. one email to a live deal costs more than the contract.">
+        
+        <h3>Suppression architecture</h3>
+        <p class="what">Their customers, open deals and protected accounts blocked before any send.</p>
+        <p class="when"><b>Non-negotiable on every engagement.</b> One email to a live deal costs more than the contract.</p>
+      </article>
+      <article class="c " data-stage="1" data-txt="crm list governance every list they hand over classified correctly. customers suppress, open deals protect, target lists are coverage. sell with suppression. same conversation.">
+        
+        <h3>CRM list governance</h3>
+        <p class="what">Every list they hand over classified correctly. Customers suppress, open deals protect, target lists are coverage.</p>
+        <p class="when">Sell with suppression. Same conversation.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="stage" data-sec="2">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 2</span><h2>Who to reach</h2></div>
+      <p class="stage-sub">Targeting their own data cannot produce, and the buying group behind each name.</p>
+      <div class="cards">
+      <article class="c " data-stage="2" data-txt="market construction their full addressable market built from source rather than a bought list. when they work a list nobody can explain the origin of.">
+        
+        <h3>Market construction</h3>
+        <p class="what">Their full addressable market built from source rather than a bought list.</p>
+        <p class="when">When they work a list nobody can explain the origin of.</p>
+      </article>
+      <article class="c " data-stage="2" data-txt="icp scoring a written rubric applied to every row with pass, fail and review bands. when their reps disagree about what a good lead is.">
+        
+        <h3>ICP scoring</h3>
+        <p class="what">A written rubric applied to every row with pass, fail and review bands.</p>
+        <p class="when"><b>When their reps disagree about what a good lead is.</b></p>
+      </article>
+      <article class="c " data-stage="2" data-txt="segmentation the market cut so each segment gets its own angle, on the axis that drives their revenue. before any copy work. stops one generic message going to everyone.">
+        
+        <h3>Segmentation</h3>
+        <p class="what">The market cut so each segment gets its own angle, on the axis that drives their revenue.</p>
+        <p class="when">Before any copy work. Stops one generic message going to everyone.</p>
+      </article>
+      <article class="c " data-stage="2" data-txt="lookalike expansion companies resembling their closed-won deals on the traits that actually predicted the win. strongest when they have real win history. built from outcomes, not a vendor similarity button.">
+        
+        <h3>Lookalike expansion</h3>
+        <p class="what">Companies resembling their closed-won deals on the traits that actually predicted the win.</p>
+        <p class="when"><b>Strongest when they have real win history.</b> Built from outcomes, not a vendor similarity button.</p>
+      </article>
+      <article class="c star" data-stage="2" data-txt="competitor install-base mapping which companies run a named competitor's product, each row independently verifiable. the displacement play. very strong where everyone is replacing someone.">
+        <span class="pill free">Free to run</span>
+        <h3>Competitor install-base mapping</h3>
+        <p class="what">Which companies run a named competitor's product, each row independently verifiable.</p>
+        <p class="when"><b>The displacement play.</b> Very strong where everyone is replacing someone.</p>
+      </article>
+      <article class="c " data-stage="2" data-txt="buying-group discovery two to four real contacts per account rather than one, covering the people who decide together. always. a single contact per account is the most common weakness in vendor outbound.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Buying-group discovery</h3>
+        <p class="what">Two to four real contacts per account rather than one, covering the people who decide together.</p>
+        <p class="when">Always. A single contact per account is the most common weakness in vendor outbound.</p>
+      </article>
+      <article class="c " data-stage="2" data-txt="contact data and verification verified addresses, with catch-all escalation before anything is written off. standard on every engagement.">
+        
+        <h3>Contact data and verification</h3>
+        <p class="what">Verified addresses, with catch-all escalation before anything is written off.</p>
+        <p class="when">Standard on every engagement.</p>
+      </article>
+      <article class="c " data-stage="2" data-txt="direct-dial enrichment mobile numbers for priority accounts and positive repliers. only if somebody actually dials. ask before quoting.">
+        
+        <h3>Direct-dial enrichment</h3>
+        <p class="what">Mobile numbers for priority accounts and positive repliers.</p>
+        <p class="when"><b>Only if somebody actually dials.</b> Ask before quoting.</p>
+      </article>
+      <article class="c " data-stage="2" data-txt="bounce and mover recovery people who changed jobs, found at their new company with a new verified address. sell with hygiene. turns a decaying list into new contacts.">
+        
+        <h3>Bounce and mover recovery</h3>
+        <p class="what">People who changed jobs, found at their new company with a new verified address.</p>
+        <p class="when">Sell with hygiene. Turns a decaying list into new contacts.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="stage" data-sec="3">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 3</span><h2>When to reach them</h2></div>
+      <p class="stage-sub">Timing is the thing a rep genuinely cannot see, and the easiest layer to sell into a team that already exists.</p>
+      <div class="cards">
+      <article class="c star" data-stage="3" data-txt="signal discovery the highest-intent triggers for their business, each proven on live data with named examples before we recommend it. sell as standalone work. they keep a written answer either way.">
+        
+        <h3>Signal discovery</h3>
+        <p class="what">The highest-intent triggers for their business, each proven on live data with named examples before we recommend it.</p>
+        <p class="when"><b>Sell as standalone work.</b> They keep a written answer either way.</p>
+      </article>
+      <article class="c star" data-stage="3" data-txt="champion-move tracking alerts when a past customer, user or champion appears at a new company. the highest-value trigger in most b2b. win rate rises 114 percent when a past champion is in the deal.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Champion-move tracking</h3>
+        <p class="what">Alerts when a past customer, user or champion appears at a new company.</p>
+        <p class="when"><b>The highest-value trigger in most B2B.</b> Win rate rises 114 percent when a past champion is in the deal.</p>
+      </article>
+      <article class="c " data-stage="3" data-txt="leadership-change monitoring new decision makers appointed into the buying function at target accounts. strong in hr tech, where a new people leader reviews the stack.">
+        
+        <h3>Leadership-change monitoring</h3>
+        <p class="what">New decision makers appointed into the buying function at target accounts.</p>
+        <p class="when">Strong in HR tech, where a new people leader reviews the stack.</p>
+      </article>
+      <article class="c " data-stage="3" data-txt="hiring signals companies building the team that would use their product, read from the job descriptions themselves. free to run. good alongside a stronger signal.">
+        <span class="pill free">Free to run</span>
+        <h3>Hiring signals</h3>
+        <p class="what">Companies building the team that would use their product, read from the job descriptions themselves.</p>
+        <p class="when">Free to run. Good alongside a stronger signal.</p>
+      </article>
+      <article class="c " data-stage="3" data-txt="funding and expansion raises, acquisitions and office openings as budget-timing triggers. everyone has this. sell as a component, never the differentiator.">
+        
+        <h3>Funding and expansion</h3>
+        <p class="what">Raises, acquisitions and office openings as budget-timing triggers.</p>
+        <p class="when">Everyone has this. Sell as a component, never the differentiator.</p>
+      </article>
+      <article class="c " data-stage="3" data-txt="stack-change detection tools appearing or disappearing from a target's public stack, including competitor removal. pairs with install-base mapping for displacement.">
+        <span class="pill free">Free to run</span>
+        <h3>Stack-change detection</h3>
+        <p class="what">Tools appearing or disappearing from a target's public stack, including competitor removal.</p>
+        <p class="when">Pairs with install-base mapping for displacement.</p>
+      </article>
+      <article class="c " data-stage="3" data-txt="visitor identification anonymous traffic on their own site resolved to companies, then to contactable people. only if they have a pixel or will install one.">
+        
+        <h3>Visitor identification</h3>
+        <p class="what">Anonymous traffic on their own site resolved to companies, then to contactable people.</p>
+        <p class="when">Only if they have a pixel or will install one.</p>
+      </article>
+      <article class="c flag" data-stage="3" data-txt="event-engagement signals who from their target accounts registered, attended, stayed or declined an achieve session. sold as outcomes and actions, never as raw data. this is achieve's asset, not the sponsor's.">
+        
+        <h3>Event-engagement signals</h3>
+        <p class="what">Who from their target accounts registered, attended, stayed or declined an Achieve session.</p>
+        <p class="when"><b>Sold as outcomes and actions, never as raw data.</b> This is Achieve's asset, not the sponsor's.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="stage" data-sec="4">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 4</span><h2>What to say</h2></div>
+      <p class="stage-sub">Their reps write good emails. They cannot write four hundred different ones a week.</p>
+      <div class="cards">
+      <article class="c flag" data-stage="4" data-txt="offer architecture the deal designed before any copy exists. outcome, mechanism, risk reversal, proof and terms. sell first when a campaign is dead. a rewrite cannot save a broken offer.">
+        
+        <h3>Offer architecture</h3>
+        <p class="what">The deal designed before any copy exists. Outcome, mechanism, risk reversal, proof and terms.</p>
+        <p class="when"><b>Sell first when a campaign is dead.</b> A rewrite cannot save a broken offer.</p>
+      </article>
+      <article class="c star" data-stage="4" data-txt="per-account research a research pass on every target account with dated evidence, not just the top fifty. impossible for a team to do at list scale. costs us almost nothing.">
+        <span class="pill free">Free to run</span>
+        <h3>Per-account research</h3>
+        <p class="what">A research pass on every target account with dated evidence, not just the top fifty.</p>
+        <p class="when"><b>Impossible for a team to do at list scale.</b> Costs us almost nothing.</p>
+      </article>
+      <article class="c " data-stage="4" data-txt="prospect dossiers deep intelligence on named enterprise targets, including a worked example built for that company. enterprise deal sizes only. overkill below that.">
+        
+        <h3>Prospect dossiers</h3>
+        <p class="what">Deep intelligence on named enterprise targets, including a worked example built for that company.</p>
+        <p class="when">Enterprise deal sizes only. Overkill below that.</p>
+      </article>
+      <article class="c " data-stage="4" data-txt="persona research personas built from live lead data and practitioner evidence rather than a workshop. when their messaging is generic and nobody can say why.">
+        
+        <h3>Persona research</h3>
+        <p class="what">Personas built from live lead data and practitioner evidence rather than a workshop.</p>
+        <p class="when">When their messaging is generic and nobody can say why.</p>
+      </article>
+      <article class="c " data-stage="4" data-txt="sequences full multi-step email copy written to a documented method. standard. rarely closes the deal on its own.">
+        
+        <h3>Sequences</h3>
+        <p class="what">Full multi-step email copy written to a documented method.</p>
+        <p class="when">Standard. Rarely closes the deal on its own.</p>
+      </article>
+      <article class="c star" data-stage="4" data-txt="per-prospect personalisation a genuinely unique message per lead, from that lead's own signal, not a merged first name. the clearest volume argument here. nine in ten openers quote something the prospect wrote or did.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Per-prospect personalisation</h3>
+        <p class="what">A genuinely unique message per lead, from that lead's own signal, not a merged first name.</p>
+        <p class="when"><b>The clearest volume argument here.</b> Nine in ten openers quote something the prospect wrote or did.</p>
+      </article>
+      <article class="c " data-stage="4" data-txt="lead magnets a named artefact a prospect can use themselves instead of a demo request. when reply rates are fine but nothing converts.">
+        
+        <h3>Lead magnets</h3>
+        <p class="what">A named artefact a prospect can use themselves instead of a demo request.</p>
+        <p class="when">When reply rates are fine but nothing converts.</p>
+      </article>
+      <article class="c " data-stage="4" data-txt="blind copy testing copy scored by independent reviewers who do not know who wrote it. before a large launch. cheaper than burning a market to find out.">
+        
+        <h3>Blind copy testing</h3>
+        <p class="what">Copy scored by independent reviewers who do not know who wrote it.</p>
+        <p class="when"><b>Before a large launch.</b> Cheaper than burning a market to find out.</p>
+      </article>
+      <article class="c " data-stage="4" data-txt="copy qa mechanical pre-send checks. invented claims, broken links, unrendered tokens, wrong sign-off. include silently on everything. nobody buys qa, everyone needs it.">
+        
+        <h3>Copy QA</h3>
+        <p class="what">Mechanical pre-send checks. Invented claims, broken links, unrendered tokens, wrong sign-off.</p>
+        <p class="when">Include silently on everything. Nobody buys QA, everyone needs it.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="stage" data-sec="5">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 5</span><h2>Running it</h2></div>
+      <p class="stage-sub">We can run the whole motion, or run alongside their reps and hand replies over.</p>
+      <div class="cards">
+      <article class="c " data-stage="5" data-txt="campaign build and launch campaigns built, populated and activated on their platform or ours. standard execution.">
+        
+        <h3>Campaign build and launch</h3>
+        <p class="what">Campaigns built, populated and activated on their platform or ours.</p>
+        <p class="when">Standard execution.</p>
+      </article>
+      <article class="c " data-stage="5" data-txt="pre-launch verification a real test send read back from a real inbox, proving copy renders and tokens resolve. include always. config checks cannot catch a blank render.">
+        
+        <h3>Pre-launch verification</h3>
+        <p class="what">A real test send read back from a real inbox, proving copy renders and tokens resolve.</p>
+        <p class="when"><b>Include always.</b> Config checks cannot catch a blank render.</p>
+      </article>
+      <article class="c " data-stage="5" data-txt="bounce protection rolling monitoring with automatic pause and staged entry, catching a bad list at a hundred sends. include always. protects the infrastructure they just paid for.">
+        
+        <h3>Bounce protection</h3>
+        <p class="what">Rolling monitoring with automatic pause and staged entry, catching a bad list at a hundred sends.</p>
+        <p class="when">Include always. Protects the infrastructure they just paid for.</p>
+      </article>
+      <article class="c flag" data-stage="5" data-txt="linkedin network buildout connection campaigns on their own team profiles, so the buying group is first-degree before a rep calls. their profiles, their risk. connections belong to the employee, automation is against platform terms, no c-suite accounts. price as a named risk.">
+        
+        <h3>LinkedIn network buildout</h3>
+        <p class="what">Connection campaigns on their own team profiles, so the buying group is first-degree before a rep calls.</p>
+        <p class="when"><b>Their profiles, their risk.</b> Connections belong to the employee, automation is against platform terms, no C-suite accounts. Price as a named risk.</p>
+      </article>
+      <article class="c " data-stage="5" data-txt="linkedin activity screening the list screened for people active in the last thirty days. sell with the buildout every time. removes forty to sixty percent as dormant, and quota is non-renewable.">
+        <span class="pill easy">Easy sell</span>
+        <h3>LinkedIn activity screening</h3>
+        <p class="what">The list screened for people active in the last thirty days.</p>
+        <p class="when"><b>Sell with the buildout every time.</b> Removes forty to sixty percent as dormant, and quota is non-renewable.</p>
+      </article>
+      <article class="c " data-stage="5" data-txt="linkedin sequences connection notes and follow-up messaging, per prospect or templated. with the buildout.">
+        
+        <h3>LinkedIn sequences</h3>
+        <p class="what">Connection notes and follow-up messaging, per prospect or templated.</p>
+        <p class="when">With the buildout.</p>
+      </article>
+      <article class="c " data-stage="5" data-txt="reply handling auto-responders stripped, real replies routed to the right rep, out-of-office contacts re-touched on their return date. easy sell. auto-responders can be eighty percent of inbound, and their team reads all of it today.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Reply handling</h3>
+        <p class="what">Auto-responders stripped, real replies routed to the right rep, out-of-office contacts re-touched on their return date.</p>
+        <p class="when"><b>Easy sell.</b> Auto-responders can be eighty percent of inbound, and their team reads all of it today.</p>
+      </article>
+      <article class="c " data-stage="5" data-txt="managed follow-through fast follow-up on registrants and attendees while the conversation is still warm. attach to every event they sponsor. this is the gap between a full room and a booked meeting.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Managed follow-through</h3>
+        <p class="what">Fast follow-up on registrants and attendees while the conversation is still warm.</p>
+        <p class="when">Attach to every event they sponsor. This is the gap between a full room and a booked meeting.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="stage" data-sec="6">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 6</span><h2>What they keep</h2></div>
+      <p class="stage-sub">Everything above ends when it ends. This is the reason a partner renews.</p>
+      <div class="cards">
+      <article class="c star" data-stage="6" data-txt="consented audience building outreach that turns strangers into people who agreed to hear from them, on their own domain. the ownership deliverable. monthly export is not yet productised, so engagement one builds it. never a list transfer from achieve.">
+        <span class="pill build">Build</span>
+        <h3>Consented audience building</h3>
+        <p class="what">Outreach that turns strangers into people who agreed to hear from them, on their own domain.</p>
+        <p class="when"><b>The ownership deliverable.</b> Monthly export is not yet productised, so engagement one builds it. Never a list transfer from Achieve.</p>
+      </article>
+      <article class="c flag" data-stage="6" data-txt="crm write-back enrichment, verification, signals and engagement written back so the record improves instead of drifting. hubspot and attio today. salesforce is not built yet, and most hr tech runs salesforce. confirm first.">
+        <span class="pill build">Build</span>
+        <h3>CRM write-back</h3>
+        <p class="what">Enrichment, verification, signals and engagement written back so the record improves instead of drifting.</p>
+        <p class="when"><b>HubSpot and Attio today. Salesforce is not built yet</b>, and most HR tech runs Salesforce. Confirm first.</p>
+      </article>
+      <article class="c " data-stage="6" data-txt="continuous hygiene bounces resolved to new companies and addresses, so the base stops decaying at about thirty percent a year. does two jobs. stops decay and produces champion-move signals.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Continuous hygiene</h3>
+        <p class="what">Bounces resolved to new companies and addresses, so the base stops decaying at about thirty percent a year.</p>
+        <p class="when"><b>Does two jobs.</b> Stops decay and produces champion-move signals.</p>
+      </article>
+      <article class="c " data-stage="6" data-txt="dormant re-engagement stale crm records enriched and tiered by recoverability, with evidence per account. strong for a vendor sitting on years of closed-lost.">
+        
+        <h3>Dormant re-engagement</h3>
+        <p class="what">Stale CRM records enriched and tiered by recoverability, with evidence per account.</p>
+        <p class="when">Strong for a vendor sitting on years of closed-lost.</p>
+      </article>
+      <article class="c " data-stage="6" data-txt="infrastructure handover domains, mailboxes and configuration documented and transferred at the end. makes ownership concrete and costs nothing to promise.">
+        
+        <h3>Infrastructure handover</h3>
+        <p class="what">Domains, mailboxes and configuration documented and transferred at the end.</p>
+        <p class="when">Makes ownership concrete and costs nothing to promise.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section class="stage" data-sec="7">
+    <div class="wrap">
+      <div class="stage-head"><span class="stage-n">Stage 7</span><h2>Proving it</h2></div>
+      <p class="stage-sub">Reporting that survives a sceptical CFO.</p>
+      <div class="cards">
+      <article class="c " data-stage="7" data-txt="real positive identification positives found by reading the actual replies rather than counting platform tags. include always. tags are wrong in both directions and a partner who checks will find out.">
+        
+        <h3>Real positive identification</h3>
+        <p class="what">Positives found by reading the actual replies rather than counting platform tags.</p>
+        <p class="when"><b>Include always.</b> Tags are wrong in both directions and a partner who checks will find out.</p>
+      </article>
+      <article class="c flag" data-stage="7" data-txt="attribution separation results split between people the partner already knew and people who were genuinely new. include always. warm contacts converting better is self-selection, not performance. claiming otherwise starts disputes.">
+        
+        <h3>Attribution separation</h3>
+        <p class="what">Results split between people the partner already knew and people who were genuinely new.</p>
+        <p class="when"><b>Include always.</b> Warm contacts converting better is self-selection, not performance. Claiming otherwise starts disputes.</p>
+      </article>
+      <article class="c " data-stage="7" data-txt="lead-delivery evidence a defensible record of every real, net-new, in-icp, positively engaged lead with verbatim replies. any renewal, qbr, or contract with a lead minimum.">
+        <span class="pill easy">Easy sell</span>
+        <h3>Lead-delivery evidence</h3>
+        <p class="what">A defensible record of every real, net-new, in-ICP, positively engaged lead with verbatim replies.</p>
+        <p class="when">Any renewal, QBR, or contract with a lead minimum.</p>
+      </article>
+      <article class="c star" data-stage="7" data-txt="coverage re-measurement the stage zero baseline re-run, so the delta is the proof of what was built. the renewal argument. the free report at the start becomes the evidence at the end.">
+        
+        <h3>Coverage re-measurement</h3>
+        <p class="what">The stage zero baseline re-run, so the delta is the proof of what was built.</p>
+        <p class="when"><b>The renewal argument.</b> The free report at the start becomes the evidence at the end.</p>
+      </article>
+      <article class="c " data-stage="7" data-txt="live dashboard their campaigns, sending health and replies visible continuously rather than in a monthly deck. good retention device. reduces status-update requests.">
+        
+        <h3>Live dashboard</h3>
+        <p class="what">Their campaigns, sending health and replies visible continuously rather than in a monthly deck.</p>
+        <p class="when">Good retention device. Reduces status-update requests.</p>
+      </article>
+      </div>
+    </div>
+  </section><p class="empty"><span></span></p>
+
+<section class="stage" data-pkg>
+  <div class="wrap">
+    <div class="stage-head"><span class="stage-n">Packaging</span><h2>Four ways these commonly bundle</h2></div>
+    <p class="stage-sub">Starting points, not fixed tiers. Pick by what their answers reveal.</p>
+    <div class="cards">
+      <article class="c"><h3>Fix the foundation</h3><p class="what"><strong>For:</strong> a team sending plenty and hearing nothing, or sending from their primary domain.</p><p class="when">Infrastructure, warm-up, deliverability, placement testing, suppression, bounce protection. Short engagement, obvious before and after.</p></article>
+      <article class="c"><h3>Make the team hit harder</h3><p class="what"><strong>For:</strong> a competent team with a mediocre list and no timing.</p><p class="when">Signals, buying-group discovery, per-account research, personalisation, reply handling. Their reps keep every conversation, so nothing threatens a job.</p></article>
+      <article class="c star"><h3>Add a channel they lack</h3><p class="what"><strong>For:</strong> a team doing email only.</p><p class="when">LinkedIn buildout on their own profiles, activity screening, sequences, and the connection layer ahead of every event.</p></article>
+      <article class="c star"><h3>Build the asset they keep</h3><p class="what"><strong>For:</strong> a multi-year partner. The strongest renewal case.</p><p class="when">Consented audience, CRM write-back, hygiene, coverage re-measurement, infrastructure handover. The only package bigger at the end than the start.</p></article>
+    </div>
+
+    <div class="note">
+      <b>Two standing rules.</b> Event engagement data is sold as outcomes, never as raw data, because the moment a sponsor holds the underlying list the partnership is disintermediated. And nobody mails Achieve's audience from a sponsor domain: those people gave permission to Achieve, and the legitimate route is a consented opt-in, which is what stage six builds.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">Valcat for Achieve</strong> &middot; Partner capabilities</div>
+    <div>2026 &middot; Delivery status noted per capability</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.fbtn'),
+      srch=document.querySelector('.srch'),
+      cnt=document.querySelector('.count'),
+      cards=document.querySelectorAll('.c[data-stage]'),
+      secs=document.querySelectorAll('.stage[data-sec]'),
+      empty=document.querySelector('.empty'),
+      f='all';
+  function apply(){
+    var q=(srch.value||'').trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var okF = (f==='all')||(c.getAttribute('data-stage')===f);
+      var okQ = !q || (c.getAttribute('data-txt')||'').indexOf(q)>-1;
+      var show = okF&&okQ;
+      c.style.display = show?'':'none';
+      if(show) n++;
+    });
+    secs.forEach(function(s){
+      var vis=s.querySelectorAll('.c[data-stage]');
+      var any=false;
+      vis.forEach(function(c){ if(c.style.display!=='none') any=true; });
+      s.style.display = any?'':'none';
+    });
+    var pkg=document.querySelector('.stage[data-pkg]');
+    if(pkg) pkg.style.display = (f==='all' && !q) ? '' : 'none';
+    cnt.textContent = n+' shown';
+    if(empty){
+      empty.classList.toggle('show', n===0);
+      if(n===0) empty.querySelector('span').textContent='Nothing matches "'+srch.value+'".';
+    }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      f=b.getAttribute('data-f');
+      apply();
+    });
+  });
+  srch.addEventListener('input',apply);
+  apply();
+})();
+</script>
+</body>
+</html>
